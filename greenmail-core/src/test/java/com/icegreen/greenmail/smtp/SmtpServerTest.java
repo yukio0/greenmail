@@ -150,6 +150,35 @@ public class SmtpServerTest {
     }
 
     @Test
+    public void testSendToRecipientsDifferingOnlyInCase() {
+        GreenMailUtil.sendTextEmailTest("to@localhost, TO@LOCALHOST", "from@localhost", "subject", "body");
+
+        assertThat(greenMail.getReceivedMessages()).hasSize(1);
+    }
+
+    @Test
+    public void testSendToCcRecipientDifferingOnlyInCase() throws MessagingException {
+        final MimeMessage message = createTextEmail("to@localhost", "from@localhost", "subject", "body",
+            greenMail.getSmtp().getServerSetup());
+        message.addRecipients(Message.RecipientType.CC, "TO@LOCALHOST");
+
+        GreenMailUtil.sendMimeMessage(message);
+
+        assertThat(greenMail.getReceivedMessages()).hasSize(1);
+    }
+
+    @Test
+    public void testSendToBccRecipientDifferingOnlyInCase() throws MessagingException {
+        final MimeMessage message = createTextEmail("to@localhost", "from@localhost", "subject", "body",
+            greenMail.getSmtp().getServerSetup());
+        message.addRecipients(Message.RecipientType.BCC, "TO@LOCALHOST");
+
+        GreenMailUtil.sendMimeMessage(message);
+
+        assertThat(greenMail.getReceivedMessages()).hasSize(1);
+    }
+
+    @Test
     public void testSendWithReusedConnection() throws Throwable {
         String subject = GreenMailUtil.random();
         String body = GreenMailUtil.random();
