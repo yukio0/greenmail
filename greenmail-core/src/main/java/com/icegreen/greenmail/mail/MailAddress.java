@@ -7,6 +7,7 @@
 package com.icegreen.greenmail.mail;
 
 import java.io.UnsupportedEncodingException;
+import java.util.Locale;
 import java.util.Objects;
 
 import jakarta.mail.internet.InternetAddress;
@@ -105,17 +106,17 @@ public class MailAddress {
 
     /**
      * Computes the hash code for this MailAddress object.
-     * The hash code is based on the name, host, user, and email fields.
+     * The hash code is based on the host, user, and email fields
+     * in a case-insensitive manner, excluding the name field.
      *
      * @return The hash code for this MailAddress object.
      */
     @Override
     public int hashCode() {
         return Objects.hash(
-            name != null ? name : "",
-            host != null ? host : "",
-            user != null ? user : "",
-            email != null ? email : ""
+            host.toLowerCase(Locale.ROOT),
+            user.toLowerCase(Locale.ROOT),
+            email.toLowerCase(Locale.ROOT)
         );
     }
 }
